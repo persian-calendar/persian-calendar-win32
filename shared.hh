@@ -65,12 +65,20 @@ enable_hidpi() -> void
         pSetProcessDPIAware();
 }
 
+IB_WARNING_DISABLE_CLANG_PUSH("-Wunsafe-buffer-usage")
 template <typename T>
 inline static auto
 zero_memory(T &ptr, size_t size = sizeof(T)) -> void
 {
-    SecureZeroMemory(&ptr, size);
+    volatile unsigned char *vptr = reinterpret_cast<volatile unsigned char *>(&ptr);
+    while (size)
+    {
+        *vptr = 0;
+        ++vptr;
+        --size;
+    }
 }
+IB_WARNING_DISABLE_CLANG_POP
 
 // This isn't always accurate in multimonitor with different DPIs setups
 [[nodiscard]] inline static auto
