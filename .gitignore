@@ -5,6 +5,7 @@ upx.exe
 test.exe
 PersianCalendarSetup.exe
 persian-calendar.res
+*.obj
 setup.res
 .vscode/
 .DS_Store
